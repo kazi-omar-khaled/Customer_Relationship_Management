@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { activitiesAPI } from '../services/activityService';
 import { useAuth } from '../contexts/AuthContext';
 import { io } from 'socket.io-client';
+import { SOCKET_URL } from '../config/api';
 
 export const useActivities = (initialFilters = {}, options = {}) => {
   const { realtime = true } = options;
@@ -61,7 +62,7 @@ export const useActivities = (initialFilters = {}, options = {}) => {
   useEffect(() => {
     if (!realtime || !user?.tenantId) return undefined;
 
-    const socket = io('/', {
+    const socket = io(SOCKET_URL || '/', {
       path: '/socket.io',
       transports: ['websocket', 'polling'],
     });
