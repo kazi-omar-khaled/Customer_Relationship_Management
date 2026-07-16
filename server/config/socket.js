@@ -1,11 +1,14 @@
+const { corsOrigins, clientUrl } = require('./env');
+
 let io = null;
 
 const initSocket = (server) => {
   const { Server } = require('socket.io');
   io = new Server(server, {
     cors: {
-      origin: '*',
+      origin: [...corsOrigins, clientUrl],
       methods: ['GET', 'POST'],
+      credentials: true,
     },
   });
 
